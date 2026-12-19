@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Project | IDEORA</title>
+</head>
+
+<body>
+
+<h1>Delete Project</h1>
+
+<p>
+    Are you sure you want to delete
+    <b>{{ project.title }}</b>?
+</p>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <button type="submit">Yes, Delete</button>
+
+</form>
+
+<a href="{% url 'creator_dashboard' %}">
+    Cancel
+</a>
+
+</body>
+</html>

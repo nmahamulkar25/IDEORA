@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Project Details - IDEORA</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+<nav>
+    <h2>IDEORA</h2>
+    <a href="/">Home</a>
+    <a href="/explore/">Explore</a>
+</nav>
+
+<div class="card" style="margin:60px auto;">
+
+    <h1>{{ project.title }}</h1>
+
+    <p>{{ project.description }}</p>
+
+    <p>Category: {{ project.category }}</p>
+
+    <p>Technology: {{ project.technology }}</p>
+
+    <p>Creator: {{ project.creator }}</p>
+
+    <h2>Price: ₹{{ project.price }}</h2>
+
+    <a href="/explore/" class="btn">
+        Back to Projects
+    </a>
+
+</div>
+
+</body>
+</html>

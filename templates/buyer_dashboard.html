@@ -1,0 +1,246 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDEORA | Buyer Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="buyer-page">
+
+<div class="buyer-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="buyer-sidebar">
+
+        <div class="buyer-logo">
+            <span class="logo-icon">I</span>
+            IDEORA
+        </div>
+
+        <p class="side-heading">MAIN MENU</p>
+
+        <nav class="buyer-nav">
+            <a href="{% url 'home' %}">⌂ <span>Home</span></a>
+            <a href="{% url 'explore' %}">⌕ <span>Explore Projects</span></a>
+            <a href="{% url 'dashboard' %}" class="active">▦ <span>Dashboard</span></a>
+        </nav>
+
+        <p class="side-heading">MY ACTIVITY</p>
+
+        <nav class="buyer-nav">
+            <a href="#" class="coming-soon">♡ <span>My Wishlist</span></a>
+            <a href="#" class="coming-soon">▤ <span>My Purchases</span></a>
+            <a href="#" class="coming-soon">◷ <span>Recently Viewed</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <div class="user-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <div>
+                    <strong>{{ request.user.username }}</strong>
+                    <small>Buyer Account</small>
+                </div>
+            </div>
+
+            <a href="{% url 'logout' %}" class="logout-link">
+                ↪ Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="buyer-main">
+
+        <!-- TOP BAR -->
+        <div class="buyer-topbar">
+            <div>
+                <h2>Buyer Dashboard</h2>
+                <p>Manage your IDEORA experience</p>
+            </div>
+
+            <div class="top-profile">
+                <div class="user-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <span>{{ request.user.username }}</span>
+            </div>
+        </div>
+
+
+        <!-- WELCOME BANNER -->
+        <section class="buyer-banner">
+
+            <div class="banner-content">
+                <span class="welcome-tag">WELCOME BACK!</span>
+
+                <h1>Hello, {{ request.user.username }}! 👋</h1>
+
+                <p>
+                    Discover innovative software projects,
+                    explore new ideas and find your next inspiration.
+                </p>
+
+                <a href="{% url 'explore' %}" class="banner-btn">
+                    Explore Projects →
+                </a>
+            </div>
+
+            <div class="banner-art">
+                <div class="art-circle">💻</div>
+                <span class="art-star star-one">✦</span>
+                <span class="art-star star-two">✧</span>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-section">
+
+            <div class="stat-card purple-card">
+                <div class="stat-icon">🚀</div>
+                <h3>Explore</h3>
+                <p>Discover new projects</p>
+                <a href="{% url 'explore' %}">Explore Now →</a>
+            </div>
+
+            <div class="stat-card blue-card">
+                <div class="stat-icon">♡</div>
+                <h3>My Wishlist</h3>
+                <p>Save your favourite projects</p>
+                <span class="coming-label">Coming Soon</span>
+            </div>
+
+            <div class="stat-card orange-card">
+                <div class="stat-icon">🛍️</div>
+                <h3>My Purchases</h3>
+                <p>Access purchased projects</p>
+                <span class="coming-label">Coming Soon</span>
+            </div>
+
+            <div class="stat-card green-card">
+                <div class="stat-icon">👤</div>
+                <h3>My Account</h3>
+                <p>View your account details</p>
+                <a href="#account">View Details →</a>
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+        <section class="buyer-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Quick Actions</h2>
+                    <p>Everything you need in one place</p>
+                </div>
+            </div>
+
+            <div class="quick-grid">
+
+                <a href="{% url 'explore' %}" class="quick-card">
+                    <div class="quick-icon purple-icon">⌕</div>
+                    <div>
+                        <h3>Browse Projects</h3>
+                        <p>Find projects by category and technology.</p>
+                    </div>
+                    <span>→</span>
+                </a>
+
+                <div class="quick-card disabled-card">
+                    <div class="quick-icon pink-icon">♡</div>
+                    <div>
+                        <h3>My Wishlist</h3>
+                        <p>Keep your favourite projects together.</p>
+                        <small>Coming Soon</small>
+                    </div>
+                    <span>→</span>
+                </div>
+
+                <div class="quick-card disabled-card">
+                    <div class="quick-icon orange-icon">▤</div>
+                    <div>
+                        <h3>Purchase History</h3>
+                        <p>Check your purchased projects.</p>
+                        <small>Coming Soon</small>
+                    </div>
+                    <span>→</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACCOUNT DETAILS -->
+        <section class="buyer-section" id="account">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Account</h2>
+                    <p>Your personal account information</p>
+                </div>
+            </div>
+
+            <div class="account-card">
+
+                <div class="account-profile">
+                    <div class="large-avatar">
+                        {{ request.user.username|first|upper }}
+                    </div>
+
+                    <div>
+                        <h3>{{ request.user.username }}</h3>
+                        <p>IDEORA Buyer</p>
+                    </div>
+                </div>
+
+                <div class="account-details">
+
+                    <div class="detail-item">
+                        <span>Username</span>
+                        <strong>{{ request.user.username }}</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Email Address</span>
+                        <strong>{{ request.user.email|default:"Not provided" }}</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Account Type</span>
+                        <strong>Buyer</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="buyer-footer">
+            <p>© 2026 IDEORA. Discover. Explore. Create.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Upload Project | IDEORA</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body class="upload-page">
+
+    <nav class="upload-navbar">
+        <a href="{% url 'home' %}" class="upload-logo">
+            <span>I</span> IDEORA
+        </a>
+
+        <div>
+            <a href="{% url 'creator_dashboard' %}">Dashboard</a>
+            <a href="{% url 'explore' %}">Explore Projects</a>
+            <a href="{% url 'logout' %}" class="upload-logout">Logout</a>
+        </div>
+    </nav>
+
+
+    <main class="upload-container">
+
+        <div class="upload-heading">
+            <span class="upload-tag">CREATOR SPACE</span>
+
+            <h1>Share Your Project 🚀</h1>
+
+            <p>
+                Turn your creativity into opportunities.
+                Upload your software project and showcase your work to the world.
+            </p>
+        </div>
+
+
+        <div class="upload-card">
+
+            <div class="upload-card-heading">
+                <div class="upload-heading-icon">💻</div>
+
+                <div>
+                    <h2>Project Information</h2>
+                    <p>Enter the details of your software project below.</p>
+                </div>
+            </div>
+
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="upload-field">
+                    <label for="title">Project Title *</label>
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        placeholder="Enter your project name"
+                        required
+                    >
+                </div>
+
+
+                <div class="upload-field">
+                    <label for="description">Project Description *</label>
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="5"
+                        placeholder="Describe your project, its features and purpose..."
+                        required
+                    ></textarea>
+                </div>
+
+
+                <div class="upload-form-row">
+
+                    <div class="upload-field">
+                        <label for="category">Category *</label>
+                        <input
+                            type="text"
+                            id="category"
+                            name="category"
+                            placeholder="e.g. Web Development"
+                            required
+                        >
+                    </div>
+
+                    <div class="upload-field">
+                        <label for="technology">Technology Used *</label>
+                        <input
+                            type="text"
+                            id="technology"
+                            name="technology"
+                            placeholder="e.g. Python, Django, MySQL"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+
+                <div class="upload-field">
+                    <label for="price">Project Price (₹) *</label>
+                    <input
+                        type="number"
+                        id="price"
+                        name="price"
+                        min="0"
+                        placeholder="Enter project price"
+                        required
+                    >
+                    <small>Enter 0 if you want to offer your project for free.</small>
+                </div>
+
+
+                <div class="upload-note">
+                    <span>💡</span>
+                    <p>
+                        Make your description clear and informative.
+                        It helps buyers understand the value of your project.
+                    </p>
+                </div>
+
+
+                <div class="upload-buttons">
+
+                    <a href="{% url 'creator_dashboard' %}" class="upload-back">
+                        ← Back to Dashboard
+                    </a>
+
+                    <button type="submit" class="upload-submit">
+                        Publish Project →
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <footer class="upload-footer">
+            © 2026 IDEORA | Create. Share. Inspire.
+        </footer>
+
+    </main>
+
+</body>
+</html>

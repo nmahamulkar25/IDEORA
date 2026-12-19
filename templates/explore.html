@@ -1,0 +1,602 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Projects | IDEORA</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', Arial, sans-serif;
+            background: #f5f6fc;
+            color: #24243a;
+        }
+
+        /* NAVBAR */
+
+        .explore-navbar {
+            background: #19172f;
+            padding: 17px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .explore-logo {
+            color: white;
+            font-size: 24px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .explore-logo span {
+            background: linear-gradient(135deg, #8b5cf6, #c084fc);
+            padding: 6px 12px;
+            border-radius: 9px;
+            margin-right: 8px;
+        }
+
+        .explore-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .explore-links a {
+            color: #dedbec;
+            text-decoration: none;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .explore-links a:hover,
+        .explore-links a.active {
+            color: #c4a9ff;
+        }
+
+        .explore-links .explore-login {
+            background: #7650d7;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+        }
+
+        /* HERO */
+
+        .explore-hero {
+            margin: 35px auto;
+            width: 86%;
+            padding: 45px;
+            border-radius: 20px;
+            background: linear-gradient(115deg, #5636b7, #9561e9);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            box-shadow: 0 12px 30px #8b5cf633;
+        }
+
+        .explore-hero-content {
+            max-width: 650px;
+        }
+
+        .explore-tag {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #e3d9ff;
+            font-weight: 600;
+        }
+
+        .explore-hero h1 {
+            font-size: 34px;
+            margin: 13px 0;
+        }
+
+        .explore-hero p {
+            color: #eee7ff;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .hero-art {
+            font-size: 75px;
+            width: 125px;
+            height: 125px;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background: #ffffff25;
+        }
+
+        /* SEARCH */
+
+        .explore-content {
+            width: 86%;
+            margin: auto;
+        }
+
+        .search-section {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            box-shadow: 0 4px 18px #28204a0a;
+            margin-bottom: 35px;
+        }
+
+        .search-section h2 {
+            font-size: 17px;
+            margin: 0 0 15px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 12px;
+        }
+
+        .search-form input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px 17px;
+            border: 1px solid #e4e1ee;
+            background: #fafaff;
+            border-radius: 9px;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        .search-form input:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 3px #8b5cf620;
+        }
+
+        .search-form button {
+            border: none;
+            background: linear-gradient(135deg, #7650d7, #a16be9);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* PROJECT HEADING */
+
+        .project-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 12px;
+        }
+
+        .project-heading h2 {
+            font-size: 22px;
+            margin: 0;
+        }
+
+        .project-heading p {
+            font-size: 12px;
+            color: #89879b;
+            margin: 5px 0;
+        }
+
+        .project-count {
+            background: #eee8ff;
+            color: #7650d7;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* PROJECT GRID */
+
+        .explore-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .explore-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 18px #28204a0a;
+            transition: .3s;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .explore-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px #28204a17;
+        }
+
+        .project-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .project-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eee8ff;
+            border-radius: 13px;
+            font-size: 25px;
+        }
+
+        .project-label {
+            background: #e5f8ed;
+            color: #278657;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 10px;
+        }
+
+        .explore-card h3 {
+            font-size: 17px;
+            margin: 0 0 10px;
+            color: #29243e;
+            overflow-wrap: anywhere;
+        }
+
+        .project-description {
+            color: #85849a;
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 0 0 18px;
+            flex: 1;
+        }
+
+        .project-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 17px;
+        }
+
+        .project-details span {
+            background: #f2efff;
+            color: #7650d7;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 10px;
+        }
+
+        .project-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eeeef4;
+            padding-top: 16px;
+            margin-bottom: 17px;
+        }
+
+        .project-price small {
+            color: #9996aa;
+            font-size: 11px;
+        }
+
+        .project-price strong {
+            color: #7650d7;
+            font-size: 19px;
+        }
+
+        .view-project-btn {
+            display: block;
+            text-align: center;
+            background: linear-gradient(135deg, #7650d7, #a16be9);
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .view-project-btn:hover {
+            box-shadow: 0 6px 15px #7650d755;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-projects {
+            background: white;
+            text-align: center;
+            padding: 55px 20px;
+            border-radius: 16px;
+            grid-column: 1 / -1;
+        }
+
+        .empty-projects div {
+            font-size: 48px;
+        }
+
+        .empty-projects h3 {
+            color: #29243e;
+        }
+
+        .empty-projects p {
+            color: #85849a;
+            font-size: 12px;
+        }
+
+        .empty-projects a {
+            display: inline-block;
+            margin-top: 12px;
+            background: #7650d7;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        /* FOOTER */
+
+        .explore-footer {
+            text-align: center;
+            padding: 40px 15px;
+            color: #9996aa;
+            font-size: 11px;
+        }
+
+        @media(max-width: 950px) {
+            .explore-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 600px) {
+            .explore-navbar {
+                padding: 17px 5%;
+            }
+
+            .explore-links {
+                gap: 13px;
+            }
+
+            .explore-hero,
+            .explore-content {
+                width: 92%;
+            }
+
+            .explore-hero {
+                padding: 25px;
+            }
+
+            .explore-hero h1 {
+                font-size: 25px;
+            }
+
+            .hero-art {
+                display: none;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .search-form button {
+                padding: 13px;
+            }
+
+            .explore-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="explore-navbar">
+
+        <a href="{% url 'home' %}" class="explore-logo">
+            <span>I</span> IDEORA
+        </a>
+
+        <div class="explore-links">
+
+            <a href="{% url 'home' %}">⌂ Home</a>
+
+            <a href="{% url 'explore' %}" class="active">
+                ⌕ Explore Projects
+            </a>
+
+            {% if request.user.is_authenticated %}
+
+                {% if request.user.profile.role == 'Creator' %}
+                    <a href="{% url 'creator_dashboard' %}">Dashboard</a>
+                    <a href="{% url 'upload' %}">Upload</a>
+                {% else %}
+                    <a href="{% url 'buyer_dashboard' %}">Dashboard</a>
+                {% endif %}
+
+                <a href="{% url 'logout' %}">Logout</a>
+
+            {% else %}
+
+                <a href="{% url 'login' %}" class="explore-login">Login</a>
+                <a href="{% url 'register' %}" class="explore-login">Register</a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO -->
+    <section class="explore-hero">
+
+        <div class="explore-hero-content">
+
+            <span class="explore-tag">IDEORA PROJECT MARKETPLACE</span>
+
+            <h1>Discover Amazing Projects ✨</h1>
+
+            <p>
+                Explore innovative software projects, discover new technologies
+                and find inspiration from talented creators.
+                Your next great idea starts here!
+            </p>
+
+        </div>
+
+        <div class="hero-art">🚀</div>
+
+    </section>
+
+
+    <main class="explore-content">
+
+        <!-- SEARCH -->
+        <section class="search-section">
+
+            <h2>🔍 Find Your Next Project</h2>
+
+            <form method="GET" class="search-form">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search projects by title..."
+                    value="{{ request.GET.search|default:'' }}"
+                >
+
+                <button type="submit">
+                    Search Projects
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- PROJECT HEADING -->
+        <div class="project-heading">
+
+            <div>
+                <h2>Explore Projects</h2>
+                <p>Find projects created by the IDEORA community.</p>
+            </div>
+
+            <span class="project-count">
+                {{ projects.count }} Projects
+            </span>
+
+        </div>
+
+
+        <!-- PROJECT CARDS -->
+        <section class="explore-grid">
+
+            {% for project in projects %}
+
+                <div class="explore-card">
+
+                    <div class="project-card-top">
+
+                        <div class="project-icon">💻</div>
+
+                        <span class="project-label">
+                            {{ project.category }}
+                        </span>
+
+                    </div>
+
+                    <h3>{{ project.title }}</h3>
+
+                    <p class="project-description">
+                        {{ project.description|truncatewords:25 }}
+                    </p>
+
+                    <div class="project-details">
+
+                        <span>⚙ {{ project.technology }}</span>
+
+                    </div>
+
+                    <div class="project-price">
+
+                        <small>Project Price</small>
+
+                        <strong>
+                            {% if project.price == 0 %}
+                                FREE
+                            {% else %}
+                                ₹{{ project.price }}
+                            {% endif %}
+                        </strong>
+
+                    </div>
+
+                    <a
+                        href="{% url 'detail' project.id %}"
+                        class="view-project-btn"
+                    >
+                        View Project Details →
+                    </a>
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-projects">
+
+                    <div>📂</div>
+
+                    <h3>No Projects Found</h3>
+
+                    <p>
+                        No projects match your search.
+                        Try another project title or explore again later.
+                    </p>
+
+                    <a href="{% url 'explore' %}">
+                        View All Projects
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+
+    <footer class="explore-footer">
+        © 2026 IDEORA | Create. Share. Inspire.
+    </footer>
+
+</body>
+</html>

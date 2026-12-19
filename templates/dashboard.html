@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IDEORA | Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f1f5f5;
+        }
+
+        header {
+            background: #123b45;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #ddd;
+        }
+
+        a {
+            color: #176b70;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+
+        button {
+            background: #176b70;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>IDEORA Dashboard</h1>
+    Welcome, {{ request.user.username }}!
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>My Profile</h2>
+
+        <p>Username: {{ request.user.username }}</p>
+        <p>Email: {{ request.user.email }}</p>
+        <p>Account Type: {{ profile.role }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Explore IDEORA</h2>
+        <a href="{% url 'explore' %}">Explore Projects</a>
+
+        {% if profile.role == 'Creator' %}
+            <a href="{% url 'upload' %}">Upload Project</a>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Account</h2>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

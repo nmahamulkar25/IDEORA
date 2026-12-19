@@ -1,0 +1,285 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDEORA | Creator Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="buyer-page">
+
+<div class="buyer-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="buyer-sidebar">
+
+        <div class="buyer-logo">
+            <span class="logo-icon">I</span>
+            IDEORA
+        </div>
+
+        <p class="side-heading">MAIN MENU</p>
+
+        <nav class="buyer-nav">
+            <a href="{% url 'home' %}">⌂ <span>Home</span></a>
+            <a href="{% url 'explore' %}">⌕ <span>Explore Projects</span></a>
+            <a href="{% url 'creator_dashboard' %}" class="active">▦ <span>Dashboard</span></a>
+            <a href="{% url 'upload' %}">＋ <span>Upload Project</span></a>
+        </nav>
+
+        <p class="side-heading">MY WORK</p>
+
+        <nav class="buyer-nav">
+            <a href="#my-projects">▤ <span>My Projects</span></a>
+            <a href="{% url 'upload' %}">＋ <span>Add New Project</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-user">
+                <div class="user-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+                <div>
+                    <strong>{{ request.user.username }}</strong>
+                    <small>Creator Account</small>
+                </div>
+            </div>
+
+            <a href="{% url 'logout' %}" class="logout-link">
+                ↪ Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="buyer-main">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="ideora-message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        <!-- TOP BAR -->
+        <div class="buyer-topbar">
+
+            <div>
+                <h2>Creator Dashboard</h2>
+                <p>Manage your projects and grow your creativity</p>
+            </div>
+
+            <div class="top-profile">
+                <div class="user-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <span>{{ request.user.username }}</span>
+            </div>
+
+        </div>
+
+
+        <!-- WELCOME BANNER -->
+        <section class="buyer-banner">
+
+            <div class="banner-content">
+
+                <span class="welcome-tag">WELCOME BACK, CREATOR!</span>
+
+                <h1>Hello, {{ request.user.username }}! 👋</h1>
+
+                <p>
+                    Your creativity can inspire the world.
+                    Upload your software projects, showcase your skills
+                    and share your ideas with the IDEORA community.
+                </p>
+
+                <a href="{% url 'upload' %}" class="banner-btn">
+                    + Upload New Project
+                </a>
+
+            </div>
+
+            <div class="banner-art">
+                <div class="art-circle">💻</div>
+                <span class="art-star star-one">✦</span>
+                <span class="art-star star-two">✧</span>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-section">
+
+            <div class="stat-card purple-card">
+                <div class="stat-icon">🚀</div>
+                <h3>{{ projects.count }}</h3>
+                <p>Total Uploaded Projects</p>
+                <a href="#my-projects">View Projects →</a>
+            </div>
+
+            <div class="stat-card blue-card">
+                <div class="stat-icon">💻</div>
+                <h3>Creator</h3>
+                <p>Your Account Type</p>
+                <span class="coming-label">Creator Account</span>
+            </div>
+
+            <div class="stat-card orange-card">
+                <div class="stat-icon">＋</div>
+                <h3>Upload</h3>
+                <p>Share a new project</p>
+                <a href="{% url 'upload' %}">Upload Now →</a>
+            </div>
+
+            <div class="stat-card green-card">
+                <div class="stat-icon">🌟</div>
+                <h3>IDEORA</h3>
+                <p>Your creative workspace</p>
+                <a href="{% url 'explore' %}">Explore Marketplace →</a>
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+        <section class="buyer-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Quick Actions</h2>
+                    <p>Manage your creator activities</p>
+                </div>
+            </div>
+
+            <div class="quick-grid">
+
+                <a href="{% url 'upload' %}" class="quick-card">
+                    <div class="quick-icon purple-icon">＋</div>
+                    <div>
+                        <h3>Upload Project</h3>
+                        <p>Share your latest software project.</p>
+                    </div>
+                    <span>→</span>
+                </a>
+
+                <a href="{% url 'explore' %}" class="quick-card">
+                    <div class="quick-icon pink-icon">⌕</div>
+                    <div>
+                        <h3>Explore Projects</h3>
+                        <p>Discover other creators' work.</p>
+                    </div>
+                    <span>→</span>
+                </a>
+
+                <a href="#my-projects" class="quick-card">
+                    <div class="quick-icon orange-icon">▤</div>
+                    <div>
+                        <h3>My Projects</h3>
+                        <p>View and manage your uploads.</p>
+                    </div>
+                    <span>→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- UPLOADED PROJECTS -->
+        <section class="buyer-section" id="my-projects">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Uploaded Projects</h2>
+                    <p>All your uploaded projects in one place</p>
+                </div>
+
+                <a href="{% url 'upload' %}" class="banner-btn">
+                    + Add Project
+                </a>
+            </div>
+
+
+            {% for project in projects %}
+
+                <div class="creator-project-card">
+
+                    <div class="creator-project-top">
+                        <div class="creator-project-icon">💻</div>
+
+                        <div>
+                            <h3>{{ project.title }}</h3>
+                            <span class="creator-project-category">
+                                {{ project.category }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <p class="creator-project-description">
+                        {{ project.description }}
+                    </p>
+
+                    <div class="creator-project-info">
+                        <span>⚙ {{ project.technology }}</span>
+                        <span>₹ {{ project.price }}</span>
+                    </div>
+
+                    <div class="creator-project-actions">
+
+                        <a href="{% url 'detail' project.id %}" class="project-view">
+                            View Details →
+                        </a>
+
+                        <a href="{% url 'edit_project' project.id %}" class="project-edit">
+                            ✎ Edit
+                        </a>
+
+                        <a href="{% url 'delete_project' project.id %}" class="project-delete">
+                            Delete
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="creator-empty-card">
+                    <div>📂</div>
+                    <h3>No Projects Uploaded Yet</h3>
+                    <p>
+                        Start your creator journey by uploading your first project!
+                    </p>
+
+                    <a href="{% url 'upload' %}" class="banner-btn">
+                        Upload Your First Project
+                    </a>
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="buyer-footer">
+            © 2026 IDEORA. Create. Share. Inspire.
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
